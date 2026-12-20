@@ -18,8 +18,7 @@
   "author": "Kunboruto20",
   "license": "MIT",
   "dependencies": {
-    "curve25519-js": "^0.0.4",
-    "whalibmob": "^5.41.0",
+    "whalibmob": "^5.41.20",
     "ws": "^8.18.0"
   },
   "files": [

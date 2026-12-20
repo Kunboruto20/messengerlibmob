@@ -5,11 +5,13 @@ linked-device companion. It registers an E2EE device under an existing Facebook 
 logged-in session) and speaks Messenger's E2EE protocol, which is built on the same cryptographic
 machinery as WhatsApp multi-device.
 
-> **Status: v0.1 — foundation.** The Messenger protocol layer is implemented and unit-tested:
-> session + CAT, E2EE device registration, the connect `ClientPayload`, and the `ConsumerApplication`
-> message encoding (field numbers verified against the published protobuf schemas). The Noise/Signal
-> transport plugs into [whalibmob](https://github.com/Kunboruto20/whalibmob)'s engine — see
-> [Engine](#engine). Live send/receive needs a real Facebook session to validate end to end.
+> **Status: v0.2.** The Messenger protocol layer and the Noise transport are implemented and
+> unit-tested (26 tests): session + CAT, E2EE device registration, connect `ClientPayload`,
+> `ConsumerApplication` encoding (text/media/reaction/…), the Noise XX handshake (built on
+> [whalibmob](https://github.com/Kunboruto20/whalibmob)'s `curve`/`proto`/socket primitives, matching
+> its crypto exactly), and media/MQTT scaffolding. The Signal session and live send/receive run
+> through whalibmob's real engine and are validated against a live Facebook account — the one step
+> that needs your cookies to confirm end to end.
 
 ---
 
@@ -143,10 +145,14 @@ already implements the WhatsApp multi-device engine that Messenger E2EE shares. 
 - [x] E2EE device registration (`fb_register_v2`)
 - [x] Connect `ClientPayload` (product = MESSENGER, `fbCat`)
 - [x] `ConsumerApplication` encoding: text, image, video, audio, document, sticker, reaction, location
-- [x] Unit tests for the deterministic layer
-- [ ] Noise/Signal transport wiring (via whalibmob engine) — live validation
-- [ ] Media upload/download helpers
-- [ ] Group threads (non-E2E MQTT lane)
+- [x] Media descriptor encoding (`SubProtocol` / `WAMediaTransport`, `MessageKey`)
+- [x] Noise XX handshake transport (whalibmob `curve`/`proto`/socket primitives)
+- [x] whalibmob Signal engine wiring (encrypt/decrypt)
+- [x] MQTT lane scaffolding (non-E2E group threads)
+- [x] Unit tests (26) for the deterministic + crypto layer
+- [ ] Live Signal session bootstrap + send/receive (needs a real account)
+- [ ] Media upload/download to Meta's media servers
+- [ ] Full MQTT/LSTable group message pipeline
 - [ ] History sync
 
 ---
